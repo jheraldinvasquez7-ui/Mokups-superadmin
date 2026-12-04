@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c2a">
+  <title>AgroSmart | Explorador</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17231c;
+      background: #f4f7f3;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --green: #1d5937;
+      --green-dark: #183c2a;
+      --muted: #6b776f;
+      --line: #e2e9e1;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #fff;
+      border-right: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 22px 20px; border-bottom: 1px solid var(--line); }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      background: var(--green);
+      font-size: 23px;
+    }
+    .brand-name { margin: 0; font-size: 17px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-caption { margin: 3px 0 0; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .side-content { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 18px 14px; }
+    .search-label { margin: 0 0 8px 4px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .search-wrap { position: relative; }
+    .search-wrap span { position: absolute; top: 10px; left: 12px; color: #78857b; }
+    .search {
+      width: 100%;
+      padding: 11px 12px 11px 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #fbfcfa;
+      font-size: 13px;
+    }
+    .search:focus { border-color: #8eb69a; box-shadow: 0 0 0 3px #eaf3eb; }
+    .module-title { margin: 22px 4px 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .modules { display: flex; flex-wrap: wrap; gap: 6px; max-height: 180px; overflow: auto; padding: 0 0 2px; }
+    .module-button {
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #4c5a50;
+      background: #fff;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .module-button:hover { border-color: #9ab8a0; }
+    .module-button[aria-pressed="true"] { border-color: var(--green); color: #fff; background: var(--green); }
+    .screen-heading { display: flex; align-items: center; justify-content: space-between; margin: 19px 4px 8px; }
+    .screen-heading .module-title { margin: 0; }
+    .count { color: var(--muted); font-size: 11px; }
+    .screen-list { flex: 1; min-height: 140px; overflow: auto; }
+    .screen-item {
+      display: block;
+      width: 100%;
+      margin: 2px 0;
+      padding: 10px;
+      border: 0;
+      border-radius: 9px;
+      color: #405047;
+      background: transparent;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .screen-item:hover { background: #f3f7f2; }
+    .screen-item[aria-current="page"] { color: var(--green-dark); background: #eaf3eb; font-weight: 650; }
+    .empty { padding: 18px 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .side-footer { padding: 14px 5px 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .workspace { display: flex; min-width: 0; flex-direction: column; min-height: 100vh; }
+    .topbar {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.86);
+    }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: #28382d; font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button, .open-button {
+      display: inline-flex;
+      min-height: 37px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #405047;
+      background: white;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .icon-button:hover, .open-button:hover { border-color: #a4b9a7; background: #f9fbf8; }
+    .open-button { border-color: var(--green); color: white; background: var(--green); }
+    .open-button:hover { color: white; background: #17482c; }
+    .intro { padding: 24px 26px 18px; }
+    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .intro-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
+    .intro h1 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); letter-spacing: -.04em; }
+    .intro p { max-width: 670px; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .screen-position { flex: 0 0 auto; padding-bottom: 3px; color: var(--muted); font-size: 12px; }
+    .viewer-wrap { display: flex; flex: 1; min-height: 360px; flex-direction: column; padding: 0 26px 24px; }
+    .viewer-bar {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      background: #fff;
+    }
+    .viewer-label { display: flex; min-width: 0; align-items: center; gap: 8px; color: #58665c; font-size: 11px; }
+    .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #42a36a; }
+    .viewer-path { overflow: hidden; color: #879188; text-overflow: ellipsis; white-space: nowrap; }
+    .viewer-nav { display: flex; gap: 5px; }
+    .viewer-nav button { width: 28px; height: 27px; border: 1px solid var(--line); border-radius: 7px; color: #44534a; background: white; }
+    .viewer-nav button:disabled { cursor: not-allowed; opacity: .4; }
+    .fullscreen-button {
+      display: inline-flex;
+      min-height: 28px;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: #44534a;
+      background: white;
+      font-size: 11px;
+    }
+    .fullscreen-button:hover { border-color: #a4b9a7; background: #f9fbf8; }
+    .frame-shell { position: relative; flex: 1; min-height: 350px; overflow: hidden; border: 1px solid var(--line); border-radius: 0 0 12px 12px; background: #fff; }
+    .frame-shell:fullscreen { width: 100vw; height: 100vh; min-height: 100vh; border: 0; border-radius: 0; }
+    .frame-shell:fullscreen iframe, .frame-shell:fullscreen .frame-message { min-height: 100vh; }
+    .fullscreen-exit {
+      position: absolute;
+      z-index: 2;
+      top: 12px;
+      right: 14px;
+      display: none;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #405047;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      font-size: 12px;
+    }
+    .frame-shell:fullscreen .fullscreen-exit { display: inline-flex; }
+    iframe { display: block; width: 100%; height: 100%; min-height: 350px; border: 0; background: white; }
+    .frame-message { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: var(--muted); background: #fff; text-align: center; font-size: 13px; }
+    .frame-message[hidden] { display: none; }
+    .hint { margin: 10px 0 0; color: #7a867d; font-size: 11px; line-height: 1.5; }
+
+    @media (max-width: 850px) {
+      .app { grid-template-columns: 245px minmax(0, 1fr); }
+      .topbar { padding-right: 16px; padding-left: 16px; }
+      .intro { padding: 20px 16px 15px; }
+      .viewer-wrap { padding: 0 16px 18px; }
+    }
+    @media (max-width: 650px) {
+      .app { display: block; }
+      .sidebar { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { padding: 13px 15px; }
+      .side-content { padding: 12px 14px; }
+      .module-title { margin-top: 13px; }
+      .modules { max-height: 76px; }
+      .screen-heading { display: flex; }
+      .screen-list { display: block; max-height: 180px; }
+      .side-footer { display: none; }
+      .topbar { min-height: 54px; }
+      .crumb { display: none; }
+      .topbar { justify-content: flex-end; }
+      .intro-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .viewer-wrap { min-height: 55vh; }
+      .frame-shell, iframe { min-height: 55vh; }
+      .viewer-path { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Explorador de pantallas">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🌱</div>
+        <div>
+          <p class="brand-name">AgroSmart</p>
+          <p class="brand-caption">Prototipos del sistema</p>
+        </div>
+      </div>
+      <div class="side-content">
+        <label class="search-label" for="search">Buscar una pantalla</label>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input class="search" id="search" type="search" placeholder="Ej. fincas, empleados..." autocomplete="off">
+        </div>
+        <p class="module-title">Módulos</p>
+        <div class="modules" id="modules" aria-label="Filtrar por módulo"></div>
+        <div class="screen-heading">
+          <p class="module-title">Pantallas</p>
+          <span class="count" id="count"></span>
+        </div>
+        <nav class="screen-list" id="screen-list" aria-label="Pantallas disponibles"></nav>
+        <div class="side-footer">Explora los diseños existentes en una sola página. Los datos de los prototipos son demostrativos.</div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="crumb">AgroSmart <span aria-hidden="true">/</span> <strong id="module-crumb">Panel principal</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="reload" type="button" title="Recargar pantalla" aria-label="Recargar pantalla">↻ <span>Recargar</span></button>
+          <a class="open-button" id="open-original" href="#" target="_blank" rel="noopener">↗ <span>Abrir original</span></a>
+        </div>
+      </header>
+      <section class="intro">
+        <p class="eyebrow">Biblioteca de pantallas</p>
+        <div class="intro-row">
+          <div>
+            <h1 id="screen-title">Cargando pantallas…</h1>
+            <p id="screen-description">Selecciona un módulo o busca una pantalla para explorar los diseños de AgroSmart.</p>
+          </div>
+          <span class="screen-position" id="position"></span>
+        </div>
+      </section>
+      <section class="viewer-wrap" aria-label="Vista previa de la pantalla">
+        <div class="viewer-bar">
+          <div class="viewer-label"><span class="status-dot" aria-hidden="true"></span><span>Vista previa</span><span class="viewer-path" id="viewer-path"></span></div>
+          <div class="viewer-nav">
+            <button type="button" class="fullscreen-button" id="fullscreen" title="Ver la pantalla a tamaño completo" aria-label="Ver la pantalla a tamaño completo">⛶ <span>Pantalla completa</span></button>
+            <button type="button" id="previous" title="Pantalla anterior" aria-label="Pantalla anterior">←</button>
+            <button type="button" id="next" title="Pantalla siguiente" aria-label="Pantalla siguiente">→</button>
+          </div>
+        </div>
+        <div class="frame-shell">
+          <div class="frame-message" id="frame-message">Preparando la vista previa…</div>
+          <button type="button" class="fullscreen-exit" id="fullscreen-exit">Salir de pantalla completa</button>
+          <iframe id="preview" title="Vista previa del prototipo" loading="eager"></iframe>
+        </div>
+        <p class="hint">Usa «Pantalla completa» para ampliar la vista; si el diseño es más alto que tu pantalla, desplázate dentro de la vista previa. Formularios, acciones y datos internos siguen siendo prototipos visuales.</p>
+      </section>
+    </main>
+  </div>
+  <script src="./screens.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const screens = Array.isArray(window.AGROSMART_SCREENS) ? window.AGROSMART_SCREENS : [];
+      const search = document.getElementById("search");
+      const moduleList = document.getElementById("modules");
+      const screenList = document.getElementById("screen-list");
+      const count = document.getElementById("count");
+      let preview = document.getElementById("preview");
+      const message = document.getElementById("frame-message");
+      const selectedTitle = document.getElementById("screen-title");
+      const selectedDescription = document.getElementById("screen-description");
+      const moduleCrumb = document.getElementById("module-crumb");
+      const position = document.getElementById("position");
+      const viewerPath = document.getElementById("viewer-path");
+      const openOriginal = document.getElementById("open-original");
+      const frameShell = document.querySelector(".frame-shell");
+      const fullscreenButton = document.getElementById("fullscreen");
+      const fullscreenExit = document.getElementById("fullscreen-exit");
+      const moduleNames = {
+        aut: "Inicio de sesión", reg: "Registro público", rec: "Recuperación de contraseña",
+        das: "Dashboard global", fin: "Gestión de fincas", par: "Gestión de parcelas",
+        emp: "Gestión de empleados", pro: "Gestión de proveedores", ins: "Inventario de insumos",
+        sem: "Inventario de semillas", maq: "Maquinaria y herramientas", cul: "Gestión de cultivos",
+        pre: "Preparación del terreno", sie: "Siembras", pla: "Control de plagas",
+        sus: "Sustratos y mezclas", prc: "Procesos de cultivo", sue: "Análisis del suelo",
+        prd: "Producción y cosechas", ven: "Ventas", com: "Compradores", fac: "Facturas de compra",
+        nom: "Nómina", usr: "Administración de usuarios", per: "Roles y permisos",
+        aud: "Auditoría", not: "Notificaciones y alertas", rep: "Reportes globales",
+        cfg: "Perfil y configuración", est: "Estados globales", ses: "Cierre de sesión",
+        otros: "Otros prototipos"
+      };
+      const moduleOrder = [
+        "aut", "reg", "rec", "das", "fin", "par", "emp", "pro", "ins", "sem", "maq",
+        "cul", "pre", "sie", "pla", "sus", "prc", "sue", "prd", "ven", "com", "fac",
+        "nom", "usr", "per", "aud", "not", "rep", "cfg", "est", "ses", "otros"
+      ];
+      let activeModule = "todos";
+      let current = null;
+
+      function normalized(text) {
+        return (text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
+      function screenUrl(screen) {
+        return screen.path.split("/").map(encodeURIComponent).join("/");
+      }
+
+      function visibleScreens() {
+        const query = normalized(search.value.trim());
+        return screens.filter(function (screen) {
+          const matchesModule = activeModule === "todos" || screen.module === activeModule;
+          const matchesQuery = !query || normalized(screen.name + " " + screen.title + " " + moduleNames[screen.module]).includes(query);
+          return matchesModule && matchesQuery;
+        });
+      }
+
+      function loadPreview(url) {
+        const frame = document.createElement("iframe");
+        frame.id = "preview";
+        frame.title = "Vista previa del prototipo";
+        frame.loading = "eager";
+        frame.addEventListener("load", function () { message.hidden = true; });
+        frame.addEventListener("error", function () {
+          message.hidden = false;
+          message.textContent = "No se pudo abrir esta vista previa. Usa «Abrir original» para intentar verla directamente.";
+        });
+        preview.replaceWith(frame);
+        preview = frame;
+        message.hidden = false;
+        message.textContent = "Cargando vista previa…";
+        frame.src = url;
+      }
+
+      function renderModules() {
+        const totals = {};
+        screens.forEach(function (screen) { totals[screen.module] = (totals[screen.module] || 0) + 1; });
+        const modules = Object.keys(totals).sort(function (a, b) {
+          return moduleOrder.indexOf(a) - moduleOrder.indexOf(b);
+        });
+        moduleList.textContent = "";
+        [["todos", "Todos", screens.length]].concat(modules.map(function (key) {
+          return [key, moduleNames[key] || key, totals[key]];
+        })).forEach(function (item) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "module-button";
+          button.textContent = item[1] + " · " + item[2];
+          button.setAttribute("aria-pressed", String(activeModule === item[0]));
+          button.addEventListener("click", function () {
+            activeModule = item[0];
+            renderModules();
+            renderScreens();
+          });
+          moduleList.appendChild(button);
+        });
+      }
+
+      function renderScreens() {
+        const shown = visibleScreens();
+        screenList.textContent = "";
+        count.textContent = shown.length + (shown.length === 1 ? " resultado" : " resultados");
+        const activeIndex = shown.findIndex(function (item) { return current && item.id === current.id; });
+        document.getElementById("previous").disabled = activeIndex <= 0;
+        document.getElementById("next").disabled = activeIndex < 0 || activeIndex >= shown.length - 1;
+        if (!shown.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No encontramos pantallas con esa búsqueda. Prueba otro término o selecciona «Todos».";
+          screenList.appendChild(empty);
+          return;
+        }
+        shown.forEach(function (screen) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "screen-item";
+          button.textContent = screen.name;
+          if (current && screen.id === current.id) {
+            button.setAttribute("aria-current", "page");
+          }
+          button.addEventListener("click", function () { selectScreen(screen, true); });
+          screenList.appendChild(button);
+        });
+      }
+
+      function selectScreen(screen, addHistory) {
+        if (!screen) return;
+        current = screen;
+        const url = screenUrl(screen);
+        selectedTitle.textContent = screen.name;
+        selectedDescription.textContent = screen.title || "Diseño de pantalla de AgroSmart.";
+        moduleCrumb.textContent = moduleNames[screen.module] || "Otros prototipos";
+        viewerPath.textContent = screen.path;
+        openOriginal.href = url;
+        position.textContent = (screens.indexOf(screen) + 1) + " de " + screens.length + " pantallas";
+        loadPreview(url);
+        if (addHistory) {
+          history.pushState({ screenId: screen.id }, "", "#screen/" + encodeURIComponent(screen.id));
+        }
+        renderScreens();
+      }
+
+      function selectFromHash() {
+        const match = decodeURIComponent(location.hash.replace(/^#screen\//, ""));
+        const screen = screens.find(function (item) { return item.id === match; });
+        if (screen) {
+          selectScreen(screen, false);
+        } else if (screens.length) {
+          selectScreen(screens[0], false);
+        } else {
+          selectedTitle.textContent = "No se encontró la biblioteca";
+          selectedDescription.textContent = "Comprueba que screens.js esté junto a index.html y vuelve a cargar la página.";
+          message.textContent = "No se pudo cargar el catálogo de pantallas.";
+        }
+      }
+
+      function moveSelection(direction) {
+        const shown = visibleScreens();
+        const index = shown.findIndex(function (item) { return current && item.id === current.id; });
+        const nextIndex = index < 0 ? 0 : index + direction;
+        if (shown[nextIndex]) selectScreen(shown[nextIndex], true);
+      }
+
+      search.addEventListener("input", renderScreens);
+      document.getElementById("reload").addEventListener("click", function () {
+        if (current) loadPreview(screenUrl(current));
+      });
+      fullscreenButton.addEventListener("click", async function () {
+        try {
+          if (document.fullscreenElement === frameShell) {
+            await document.exitFullscreen();
+          } else if (document.fullscreenEnabled && typeof frameShell.requestFullscreen === "function") {
+            await frameShell.requestFullscreen();
+          } else {
+            throw new Error("Este navegador no permite pantalla completa.");
+          }
+        } catch (error) {
+          message.hidden = false;
+          message.textContent = "No se pudo abrir la pantalla completa: " + error.message;
+        }
+      });
+      fullscreenExit.addEventListener("click", async function () {
+        try {
+          await document.exitFullscreen();
+        } catch (error) {
+          message.hidden = false;
+          message.textContent = "No se pudo salir de pantalla completa: " + error.message;
+        }
+      });
+      document.addEventListener("fullscreenchange", function () {
+        const isFullscreen = document.fullscreenElement === frameShell;
+        fullscreenButton.innerHTML = isFullscreen ? "⛶ <span>Salir</span>" : "⛶ <span>Pantalla completa</span>";
+        fullscreenButton.setAttribute("aria-label", isFullscreen ? "Salir de pantalla completa" : "Ver la pantalla a tamaño completo");
+      });
+      document.getElementById("previous").addEventListener("click", function () { moveSelection(-1); });
+      document.getElementById("next").addEventListener("click", function () { moveSelection(1); });
+      window.addEventListener("popstate", selectFromHash);
+      window.addEventListener("hashchange", function () {
+        if (!location.hash) selectFromHash();
+      });
+
+      renderModules();
+      selectFromHash();
+    }());
+  </script>
+</body>
+</html>

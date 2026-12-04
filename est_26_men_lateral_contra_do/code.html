@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EST-26 - Interfaz con menú lateral contraído — AgroSmart Super Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#1e4d2b',
+        'primary-hover': '#235931',
+        'on-primary': '#ffffff',
+        secondary: '#416652',
+        neutral: '#effdf3',
+        accent: '#1e4d2b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        title: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        label: ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+    },
+  },
+};</script>
+</head>
+<body class="bg-surface-dim text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="fixed left-0 top-0 bottom-0 w-20 bg-surface border-r border-border z-40 flex flex-col items-center py-md min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary mb-lg">
+        <span class="material-symbols-outlined text-[20px]">eco</span>
+      </div>
+      <nav class="flex-1 space-y-sm">
+        <a href="#" title="Panel principal" aria-label="Panel principal" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a><a href="#" title="Fincas" aria-label="Fincas" class="w-11 h-11 rounded-xl flex items-center justify-center bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]">holiday_village</span>
+        </a><a href="#" title="Cultivos" aria-label="Cultivos" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">potted_plant</span>
+        </a><a href="#" title="Insumos" aria-label="Insumos" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a><a href="#" title="Facturas de compra" aria-label="Facturas de compra" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a><a href="#" title="Nómina" aria-label="Nómina" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+        </a><a href="#" title="Usuarios" aria-label="Usuarios" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+        </a><a href="#" title="Reportes globales" aria-label="Reportes globales" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">assessment</span>
+        </a><a href="#" title="Configuración" aria-label="Configuración" class="w-11 h-11 rounded-xl flex items-center justify-center text-text-secondary hover:bg-surface-container hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+      </nav>
+      <button type="button" aria-label="Expandir menú" class="w-10 h-10 rounded-xl border border-border flex items-center justify-center text-text-secondary hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[18px]">keyboard_double_arrow_right</span>
+      </button>
+    </aside>
+    <div class="flex-1 pl-20 min-w-0 flex flex-col">
+      <header class="fixed top-0 left-20 right-0 h-16 bg-surface border-b border-border z-30">
+    <div class="h-16 w-full px-lg flex items-center justify-between gap-md relative">
+      <div class="flex-1 max-w-md relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+        <input type="text" placeholder="Buscar finca, parcela, cultivo o módulo..." class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container border border-border font-body text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+      </div>
+      <div class="flex items-center gap-md shrink-0">
+        <div class="flex items-center gap-sm px-sm py-xs rounded-xl bg-surface-container border border-border">
+          <span class="material-symbols-outlined text-primary text-[18px]">public</span>
+          <span class="font-body text-body-sm text-text-primary font-medium">Todas las fincas (8)</span>
+          <span class="material-symbols-outlined text-text-secondary text-[18px]">expand_more</span>
+        </div>
+        <div class="flex items-center p-xs bg-surface-container rounded-xl border border-border">
+          <button type="button" class="px-sm py-xs rounded-lg bg-surface text-text-primary font-label text-label-sm font-semibold">Claro</button>
+          <button type="button" class="px-sm py-xs rounded-lg text-text-secondary font-label text-label-sm">Oscuro</button>
+        </div>
+        <button type="button" aria-label="Notificaciones" class="relative w-10 h-10 rounded-xl bg-surface-container border border-border flex items-center justify-center text-text-secondary hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+        <div class="flex items-center gap-sm pl-xs">
+          <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </div>
+          <div class="flex flex-col text-left">
+            <span class="font-body text-body-sm text-text-primary font-semibold leading-tight">Carlos Mendoza</span>
+            <span class="font-label text-label-sm text-secondary leading-tight">Super Admin</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </header>
+      <main class="flex-1 pt-20 pb-xl px-lg space-y-lg max-w-[1440px]">
+        
+    <div>
+      <div class="flex items-center gap-sm">
+        <span class="px-sm py-xs rounded-md bg-neutral text-primary font-label text-label-sm font-semibold">EST-26</span>
+        <span class="font-label text-label-sm text-text-secondary">Estados globales de la plataforma / Fincas</span>
+      </div>
+      <h1 class="font-headline text-headline-md text-text-primary mt-xs">Interfaz con menú lateral contraído</h1>
+    </div>
+    
+    <div class="bg-surface rounded-xl border border-border p-lg"><p class="font-body text-body-sm text-text-secondary">El menú lateral está contraído mostrando únicamente los iconos de navegación para ampliar el área de trabajo.</p></div>
+  
+      </main>
+    </div>
+  </div>
+
+</body></html>

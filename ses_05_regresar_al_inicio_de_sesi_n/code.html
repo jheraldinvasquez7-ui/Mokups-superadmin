@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SES-05 - Iniciar sesión en AgroSmart — AgroSmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#1e4d2b',
+        'primary-hover': '#235931',
+        'on-primary': '#ffffff',
+        secondary: '#416652',
+        neutral: '#effdf3',
+        accent: '#1e4d2b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        title: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        label: ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+    },
+  },
+};</script>
+</head>
+<body class="bg-neutral/40 text-text-primary font-body antialiased min-h-[1024px] flex flex-col justify-center items-center p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+    <div class="w-full max-w-md bg-surface rounded-2xl border border-border shadow-sm p-xl space-y-lg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[22px]">eco</span>
+          </div>
+          <div>
+            <p class="font-headline text-title-lg text-primary leading-none">AgroSmart</p>
+            <p class="font-label text-label-sm text-secondary mt-xs">Gestión Agrícola Integral</p>
+          </div>
+        </div>
+        <span class="px-sm py-xs rounded-md bg-neutral text-primary font-label text-label-sm font-semibold">SES-05</span>
+      </div>
+
+      
+
+      <div class="space-y-xs">
+        <h1 class="font-headline text-headline-sm text-text-primary">Iniciar sesión en AgroSmart</h1>
+        <p class="font-body text-body-sm text-text-secondary">Ingresa con tu cuenta autorizada para administrar las fincas y operaciones.</p>
+      </div>
+
+      <form class="space-y-md">
+        <div class="space-y-xs">
+    <label for="loginEmail" class="block font-label text-label-sm font-semibold text-text-primary">Correo electrónico</label>
+    <input id="loginEmail" name="loginEmail" type="email" value placeholder="usuario@agrosmart.co" class="w-full h-10 px-md rounded-xl border border-border bg-surface text-text-primary font-body text-body-sm placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    
+  </div>
+        <div class="space-y-xs">
+    <label for="loginPwd" class="block font-label text-label-sm font-semibold text-text-primary">Contraseña</label>
+    <input id="loginPwd" name="loginPwd" type="password" value placeholder="••••••••" class="w-full h-10 px-md rounded-xl border border-border bg-surface text-text-primary font-body text-body-sm placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    
+  </div>
+        <button type="button" class="w-full h-11 rounded-xl bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary-hover">Iniciar sesión</button>
+      </form>
+    </div>
+  
+
+</body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Iniciar sesión — AgroSmart SENA</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#e6f4ea",
+            "on-tertiary-fixed-variant": "#6f3800",
+            "surface-container-low": "#e9f7ed",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-primary-container": "#8bbd92",
+            "on-tertiary-fixed": "#2f1400",
+            "tertiary-fixed-dim": "#ffb780",
+            "surface-tint": "#396844",
+            "secondary": "#416652",
+            "on-secondary-fixed": "#002113",
+            "outline": "#717970",
+            "primary-container": "#1e4d2b",
+            "secondary-container": "#c0e9cf",
+            "inverse-primary": "#a0d3a6",
+            "primary-fixed": "#bbefc1",
+            "on-primary": "#ffffff",
+            "surface-variant": "#d8e6dc",
+            "on-tertiary-container": "#f09f5e",
+            "on-primary-fixed-variant": "#21502e",
+            "secondary-fixed": "#c2ecd2",
+            "secondary-fixed-dim": "#a7d0b7",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#a0d3a6",
+            "on-secondary-container": "#456a56",
+            "surface-bright": "#effdf3",
+            "outline-variant": "#c1c9be",
+            "surface-container": "#e4f1e8",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#6b3600",
+            "surface-container-high": "#deece2",
+            "surface-dim": "#d0ddd4",
+            "on-background": "#121e18",
+            "background": "#effdf3",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#ffdcc4",
+            "on-surface": "#121e18",
+            "tertiary": "#4a2400",
+            "on-primary-fixed": "#00210b",
+            "primary": "#023616",
+            "surface-container-highest": "#d8e6dc",
+            "inverse-surface": "#27332d",
+            "on-surface-variant": "#414941",
+            "on-secondary-fixed-variant": "#294e3b",
+            "error-container": "#ffdad6",
+            "surface": "#effdf3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "gutter-mobile": "1rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-xl": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.005em", "fontWeight": "400" }],
+            "headline-lg": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<main class="min-h-[1024px] w-full grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Panel Izquierdo: Fotografía agrícola, degradado verde bosque y pilares -->
+<section class="lg:col-span-6 xl:col-span-7 relative hidden lg:flex flex-col justify-between p-12 overflow-hidden bg-primary-container">
+<div class="absolute inset-0 bg-cover bg-center scale-105" data-alt="Panoramic aerial view of a lush Colombian coffee plantation nestled in misty Andean mountains at dawn. Deep emerald and forest green terraced slopes catch soft golden morning sunlight filtering through gentle atmospheric mist. High-precision modern agricultural landscape with clean organic rows, evoking environmental stewardship, calm confidence, and botanical vitality." style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrB7Njf75-kBRxgDtCb0xBiTFDWHY6U27IZhy83donLVKBDJPyZGh1J1tVa5ct6qzHUJSqFCIVG1zhkcBY5BnIi4Xap2fAunsCjwpu_xvMK4xKC_54ucbpiRaYKdi9PcJSiJRH9g8era9j-8Zw7RFSdRqiElq6DEnYlVESF4VbSB8X5Emin7gGLYSXcSUnsijJYYDLdT00zOuon0wFm-t2_LoW2bpm71wJFQ4oFjJ3HcAPtpk8w&#39;)"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/95 via-primary-container/80 to-primary/90"></div>
+<!-- Logotipo AgroSmart SENA -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-surface-container-lowest/10 backdrop-blur-md border border-on-primary/15">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/20 flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-primary tracking-tight">AgroSmart SENA</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed/80 px-3 py-1 rounded-full bg-primary/40 border border-primary-fixed/20">
+          AUT-01
+        </span>
+</div>
+<!-- Titular Principal -->
+<div class="relative z-10 max-w-xl my-auto py-12">
+<p class="font-label-md text-label-md text-primary-fixed mb-4 tracking-wider">
+          PLATAFORMA AGRONÓMICA INTEGRAL
+        </p>
+<h1 class="font-display-lg text-display-lg text-on-primary mb-6">
+          Innovación y tecnología para el campo
+        </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed/90 max-w-lg">
+          Gestión inteligente de parcelas, trazabilidad en tiempo real y auditoría fitosanitaria diseñada para productores y auditores colombianos.
+        </p>
+</div>
+<!-- 3 Pilares al pie -->
+<div class="relative z-10 grid grid-cols-3 gap-4 pt-8 border-t border-on-primary/15">
+<div class="p-4 rounded-xl bg-surface-container-lowest/10 backdrop-blur-md border border-on-primary/10">
+<span class="material-symbols-outlined text-primary-fixed mb-2 block">agriculture</span>
+<h2 class="font-label-lg text-label-lg text-on-primary mb-1">Control de Parcelas</h2>
+<p class="font-body-sm text-body-sm text-primary-fixed/80">Monitoreo preciso de lotes y humedad del suelo.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/10 backdrop-blur-md border border-on-primary/10">
+<span class="material-symbols-outlined text-primary-fixed mb-2 block">verified_user</span>
+<h2 class="font-label-lg text-label-lg text-on-primary mb-1">Auditoría Agronómica</h2>
+<p class="font-body-sm text-body-sm text-primary-fixed/80">Cumplimiento normativo y certificaciones al día.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest/10 backdrop-blur-md border border-on-primary/10">
+<span class="material-symbols-outlined text-primary-fixed mb-2 block">analytics</span>
+<h2 class="font-label-lg text-label-lg text-on-primary mb-1">Trazabilidad Total</h2>
+<p class="font-body-sm text-body-sm text-primary-fixed/80">Registro continuo desde la cosecha hasta el despacho.</p>
+</div>
+</div>
+</section>
+<!-- Panel Derecho: Fondo crema cálido (#effdf3) con tarjeta blanca elevada -->
+<section class="lg:col-span-6 xl:col-span-5 flex flex-col justify-center items-center p-6 sm:p-12 bg-surface">
+<!-- Encabezado móvil -->
+<div class="lg:hidden flex items-center gap-2.5 mb-8">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">AgroSmart SENA</span>
+</div>
+<!-- Tarjeta blanca elevada -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-8 sm:p-10 border border-outline-variant/40 shadow-[0_4px_20px_-2px_rgba(38,53,45,0.06)]"><div class="w-12 h-12 rounded-xl bg-error-container text-error flex items-center justify-center mb-5"><span class="material-symbols-outlined text-[26px]">gpp_bad</span></div><span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm mb-4">Token Inválido</span><h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Enlace de recuperación inválido</h2><p class="font-body-md text-body-md text-on-surface-variant mb-8">El enlace que intentas utilizar es incorrecto o está dañado.</p><button class="w-full py-3.5 px-6 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:shadow-md active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2" type="button"><span>Solicitar nuevo enlace</span></button><div class="mt-8 pt-6 border-t border-outline-variant/40 text-center"><a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary-container hover:text-primary hover:underline transition-colors duration-200" href="#"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Volver al inicio de sesión</span></a></div></div>
+</section>
+</main>
+<script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+  </script>
+</body></html>

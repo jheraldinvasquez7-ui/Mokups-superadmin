@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIN-46 - Recuperar listado global tras limpiar filtros — AgroSmart Super Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#1e4d2b',
+        'primary-hover': '#235931',
+        'on-primary': '#ffffff',
+        secondary: '#416652',
+        neutral: '#effdf3',
+        accent: '#1e4d2b',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        title: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        label: ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+    },
+  },
+};</script>
+</head>
+<body class="bg-surface-dim text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="fixed left-0 top-0 bottom-0 w-72 bg-surface border-r border-border z-40 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 px-lg flex items-center justify-between border-b border-border shrink-0">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[20px]">eco</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-primary leading-none">AgroSmart</span>
+          <span class="font-label text-label-sm text-secondary uppercase tracking-wider mt-xs">Super Admin</span>
+        </div>
+      </div>
+      <button type="button" aria-label="Contraer menú" class="p-xs rounded-lg text-text-secondary hover:bg-surface-container">
+        <span class="material-symbols-outlined text-[18px]">keyboard_double_arrow_left</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-md py-md space-y-md">
+      <div>
+        <a href="#" class="flex items-center gap-sm px-sm py-sm rounded-xl text-text-secondary hover:bg-surface-container hover:text-text-primary font-body text-body-sm transition-colors">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Panel principal</span>
+        </a>
+      </div>
+      <nav class="space-y-sm pb-lg" aria-label="Navegación principal Super Admin">
+        <details class="group" open>
+      <summary class="flex items-center justify-between px-sm py-xs cursor-pointer list-none select-none rounded-lg hover:bg-surface-dim">
+        <span class="font-label text-label-sm text-text-secondary uppercase tracking-tight">GESTIÓN GENERAL</span>
+        <span class="material-symbols-outlined text-[16px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+      </summary>
+      <div class="mt-xs space-y-xs pl-xs">
+        <a href="#" aria-current="page" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm bg-primary text-on-primary font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0">holiday_village</span>
+          <span class="leading-snug">Fincas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">grid_view</span>
+          <span class="leading-snug">Parcelas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">badge</span>
+          <span class="leading-snug">Empleados</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">local_shipping</span>
+          <span class="leading-snug">Proveedores</span>
+        </a>
+      </div>
+    </details>
+<details class="group" open>
+      <summary class="flex items-center justify-between px-sm py-xs cursor-pointer list-none select-none rounded-lg hover:bg-surface-dim">
+        <span class="font-label text-label-sm text-text-secondary uppercase tracking-tight">GESTIÓN AGRÍCOLA</span>
+        <span class="material-symbols-outlined text-[16px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+      </summary>
+      <div class="mt-xs space-y-xs pl-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">potted_plant</span>
+          <span class="leading-snug">Cultivos</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">landscape</span>
+          <span class="leading-snug">Preparación del terreno</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">spa</span>
+          <span class="leading-snug">Siembras</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">pest_control</span>
+          <span class="leading-snug">Control de plagas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">layers</span>
+          <span class="leading-snug">Sustratos y mezclas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">sync_alt</span>
+          <span class="leading-snug">Procesos de cultivo</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">biotech</span>
+          <span class="leading-snug">Análisis del suelo</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">water_drop</span>
+          <span class="leading-snug">Riego y clima</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">agriculture</span>
+          <span class="leading-snug">Producción y cosechas</span>
+        </a>
+      </div>
+    </details>
+<details class="group">
+      <summary class="flex items-center justify-between px-sm py-xs cursor-pointer list-none select-none rounded-lg hover:bg-surface-dim">
+        <span class="font-label text-label-sm text-text-secondary uppercase tracking-tight">RECURSOS E INVENTARIO</span>
+        <span class="material-symbols-outlined text-[16px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+      </summary>
+      <div class="mt-xs space-y-xs pl-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">inventory_2</span>
+          <span class="leading-snug">Insumos</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">grain</span>
+          <span class="leading-snug">Semillas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">construction</span>
+          <span class="leading-snug">Maquinaria y herramientas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">build</span>
+          <span class="leading-snug">Mantenimientos</span>
+        </a>
+      </div>
+    </details>
+<details class="group">
+      <summary class="flex items-center justify-between px-sm py-xs cursor-pointer list-none select-none rounded-lg hover:bg-surface-dim">
+        <span class="font-label text-label-sm text-text-secondary uppercase tracking-tight">GESTIÓN COMERCIAL Y FINANCIERA</span>
+        <span class="material-symbols-outlined text-[16px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+      </summary>
+      <div class="mt-xs space-y-xs pl-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">point_of_sale</span>
+          <span class="leading-snug">Ventas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">storefront</span>
+          <span class="leading-snug">Compradores</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">receipt_long</span>
+          <span class="leading-snug">Facturas de compra</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">account_balance_wallet</span>
+          <span class="leading-snug">Gastos y finanzas</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">payments</span>
+          <span class="leading-snug">Nómina</span>
+        </a>
+      </div>
+    </details>
+<details class="group">
+      <summary class="flex items-center justify-between px-sm py-xs cursor-pointer list-none select-none rounded-lg hover:bg-surface-dim">
+        <span class="font-label text-label-sm text-text-secondary uppercase tracking-tight">ADMINISTRACIÓN DEL SISTEMA</span>
+        <span class="material-symbols-outlined text-[16px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+      </summary>
+      <div class="mt-xs space-y-xs pl-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">manage_accounts</span>
+          <span class="leading-snug">Usuarios</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">admin_panel_settings</span>
+          <span class="leading-snug">Roles y permisos</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">history</span>
+          <span class="leading-snug">Auditoría y actividad</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">notifications_active</span>
+          <span class="leading-snug">Notificaciones</span>
+        </a>
+      </div>
+    </details>
+<details class="group">
+      <summary class="flex items-center justify-between px-sm py-xs cursor-pointer list-none select-none rounded-lg hover:bg-surface-dim">
+        <span class="font-label text-label-sm text-text-secondary uppercase tracking-tight">INFORMACIÓN Y CONFIGURACIÓN</span>
+        <span class="material-symbols-outlined text-[16px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+      </summary>
+      <div class="mt-xs space-y-xs pl-xs">
+        <a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">assessment</span>
+          <span class="leading-snug">Reportes globales</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">qr_code_scanner</span>
+          <span class="leading-snug">Trazabilidad</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-secondary hover:bg-surface-container hover:text-text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 ">settings</span>
+          <span class="leading-snug">Configuración</span>
+        </a>
+<a href="#" class="flex items-center gap-sm px-sm py-xs rounded-lg font-body text-body-sm text-text-primary hover:bg-error/10 transition-colors">
+          <span class="material-symbols-outlined text-[18px] shrink-0 text-error">logout</span>
+          <span class="leading-snug">Cerrar sesión</span>
+        </a>
+      </div>
+    </details>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-border shrink-0">
+      <div class="flex items-center justify-between p-sm rounded-xl bg-neutral">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[18px]">sensors</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-text-primary font-semibold">Gateway Global</span>
+            <span class="font-label text-label-sm text-text-secondary">Sincronizado</span>
+          </div>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface text-primary font-label text-label-sm font-semibold">En línea</span>
+      </div>
+    </div>
+  </aside>
+    <div class="flex-1 pl-72 min-w-0 flex flex-col">
+      <header class="fixed top-0 left-72 right-0 h-16 bg-surface border-b border-border z-30">
+    <div class="h-16 w-full px-lg flex items-center justify-between gap-md">
+      <div class="flex-1 max-w-md relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+        <input type="text" placeholder="Buscar finca, parcela, cultivo o módulo..." class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container border border-border font-body text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+      </div>
+      <div class="flex items-center gap-md shrink-0">
+        <div class="flex items-center gap-sm px-sm py-xs rounded-xl bg-surface-container border border-border">
+          <span class="material-symbols-outlined text-primary text-[18px]">public</span>
+          <span class="font-body text-body-sm text-text-primary font-medium">Todas las fincas (8)</span>
+          <span class="material-symbols-outlined text-text-secondary text-[18px]">expand_more</span>
+        </div>
+        <div class="flex items-center p-xs bg-surface-container rounded-xl border border-border">
+          <button type="button" class="px-sm py-xs rounded-lg bg-surface text-text-primary font-label text-label-sm font-semibold">Claro</button>
+          <button type="button" class="px-sm py-xs rounded-lg text-text-secondary font-label text-label-sm">Oscuro</button>
+        </div>
+        <button type="button" aria-label="Notificaciones" class="relative w-10 h-10 rounded-xl bg-surface-container border border-border flex items-center justify-center text-text-secondary hover:text-text-primary">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+        <div class="flex items-center gap-sm pl-xs">
+          <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </div>
+          <div class="flex flex-col text-left">
+            <span class="font-body text-body-sm text-text-primary font-semibold leading-tight">Carlos Mendoza</span>
+            <span class="font-label text-label-sm text-secondary leading-tight">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+      <main class="flex-1 pt-20 pb-xl px-lg space-y-lg max-w-[1440px]">
+        
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <h1 class="font-headline text-headline-sm text-text-primary">Gestión de fincas</h1>
+        <p class="font-body text-body-sm text-text-secondary mt-xs">Administración centralizada de unidades productivas, responsables y superficie registrada.</p>
+      </div>
+      <div class="flex items-center gap-sm">
+        <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-surface border border-border text-text-primary font-body text-body-sm font-semibold hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span>Exportar</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-xl bg-primary text-on-primary font-body text-body-sm font-semibold hover:bg-primary-hover">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Nueva finca</span>
+        </button>
+      </div>
+    </div>
+
+    <div role="alert" class="rounded-xl border bg-neutral border-primary/30 text-text-primary p-md flex items-center justify-between gap-md">
+    <div class="flex items-center gap-sm">
+      <span class="material-symbols-outlined text-primary text-[22px] shrink-0">check_circle</span>
+      <div>
+        <p class="font-body text-body-sm font-semibold text-text-primary">Listado global restaurado</p>
+        <p class="font-body text-body-sm text-text-secondary">Se muestran nuevamente las 8 fincas registradas en el sistema.</p>
+      </div>
+    </div>
+    
+  </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md" aria-label="Indicadores de fincas">
+      <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-text-secondary">Total de fincas</span>
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-headline-sm text-text-primary">8</span>
+          <span class="w-9 h-9 rounded-lg bg-neutral flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[20px]">holiday_village</span>
+          </span>
+        </div>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-text-secondary">Fincas activas</span>
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-headline-sm text-primary">6</span>
+          <span class="w-9 h-9 rounded-lg bg-neutral flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          </span>
+        </div>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-text-secondary">Fincas inactivas</span>
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-headline-sm text-text-primary">2</span>
+          <span class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-text-secondary">
+            <span class="material-symbols-outlined text-[20px]">pause_circle</span>
+          </span>
+        </div>
+      </div>
+      <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+        <span class="font-label text-label-sm text-text-secondary">Superficie total registrada</span>
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-headline-sm text-text-primary">1.303,0 ha</span>
+          <span class="w-9 h-9 rounded-lg bg-neutral flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[20px]">straighten</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-surface border border-border rounded-xl p-md flex flex-col gap-sm" aria-label="Búsqueda y filtros de fincas">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-md items-end">
+        <div class="md:col-span-3 flex flex-col gap-xs">
+          <label class="font-label text-label-sm text-text-secondary">Buscar por nombre</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+            <input type="text" value placeholder="Ej. Finca El Porvenir..." class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-dim border border-border font-body text-body-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-xs">
+          <label class="font-label text-label-sm text-text-secondary">Ubicación</label>
+          <div class="h-10 px-3 rounded-lg bg-surface-dim border border-border flex items-center justify-between font-body text-body-sm text-text-primary">
+            <span class="truncate">Todas las ubicaciones</span>
+            <span class="material-symbols-outlined text-text-secondary text-[18px]">expand_more</span>
+          </div>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-xs">
+          <label class="font-label text-label-sm text-text-secondary">Administrador</label>
+          <div class="h-10 px-3 rounded-lg bg-surface-dim border border-border flex items-center justify-between font-body text-body-sm text-text-primary">
+            <span class="truncate">Todos los administradores</span>
+            <span class="material-symbols-outlined text-text-secondary text-[18px]">expand_more</span>
+          </div>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-xs">
+          <label class="font-label text-label-sm text-text-secondary">Estado</label>
+          <div class="h-10 px-3 rounded-lg bg-surface-dim border border-border flex items-center justify-between font-body text-body-sm text-text-primary">
+            <span class="truncate">Todos los estados</span>
+            <span class="material-symbols-outlined text-text-secondary text-[18px]">expand_more</span>
+          </div>
+        </div>
+        <div class="md:col-span-2 flex items-center gap-xs justify-end">
+          <button type="button" class="h-10 px-sm rounded-lg bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-primary-hover whitespace-nowrap">Aplicar filtros</button>
+          <button type="button" class="h-10 px-sm rounded-lg bg-surface-container border border-border text-text-primary font-label text-label-sm font-semibold hover:bg-border-subtle whitespace-nowrap">Limpiar filtros</button>
+        </div>
+      </div>
+      
+    </section>
+
+    <section class="bg-surface border border-border rounded-xl overflow-hidden" aria-label="Listado de fincas">
+      <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-border bg-surface-dim">
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Nombre de la finca</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Ubicación</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Administrador responsable</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Superficie (ha)</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Parcelas</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Estado</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider">Fecha de registro</th>
+            <th class="px-md py-sm font-label text-label-sm text-text-secondary uppercase tracking-wider text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Finca El Porvenir</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Antioquia, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">Ing. Laura Gómez</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">145,5 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">5</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-neutral text-primary border border-primary/20">Activa</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">12/03/2023</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Finca El Porvenir" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Finca El Porvenir" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Desactivar Finca El Porvenir" title="Desactivar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_off</span>
+                <span>Desactivar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Finca La Esperanza</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Valle del Cauca, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">Carlos Ramírez</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">210,0 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">7</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-neutral text-primary border border-primary/20">Activa</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">18/05/2023</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Finca La Esperanza" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Finca La Esperanza" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Desactivar Finca La Esperanza" title="Desactivar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_off</span>
+                <span>Desactivar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Hacienda San José</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Cundinamarca, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">María Fernanda Silva</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">320,0 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">9</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-neutral text-primary border border-primary/20">Activa</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">04/07/2023</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Hacienda San José" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Hacienda San José" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Desactivar Hacienda San José" title="Desactivar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_off</span>
+                <span>Desactivar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Finca Los Naranjos</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Caldas, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">Ing. Laura Gómez</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">95,0 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">4</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-neutral text-primary border border-primary/20">Activa</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">22/08/2023</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Finca Los Naranjos" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Finca Los Naranjos" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Desactivar Finca Los Naranjos" title="Desactivar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_off</span>
+                <span>Desactivar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Agropecuaria El Sol</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Tolima, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">Jorge Andrés Ruiz</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">180,5 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">6</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-surface-container text-text-secondary border border-border">Inactiva</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">10/10/2023</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Agropecuaria El Sol" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Agropecuaria El Sol" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Activar Agropecuaria El Sol" title="Activar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_on</span>
+                <span>Activar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Finca Villa Verde</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Antioquia, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">Carlos Ramírez</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">112,0 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">4</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-neutral text-primary border border-primary/20">Activa</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">15/01/2024</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Finca Villa Verde" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Finca Villa Verde" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Desactivar Finca Villa Verde" title="Desactivar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_off</span>
+                <span>Desactivar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Finca Santa Clara</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Risaralda, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">María Fernanda Silva</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">84,0 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">3</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-surface-container text-text-secondary border border-border">Inactiva</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">02/03/2024</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Finca Santa Clara" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Finca Santa Clara" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Activar Finca Santa Clara" title="Activar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_on</span>
+                <span>Activar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+<tr class="border-b border-border-subtle hover:bg-surface-dim transition-colors">
+          <td class="px-md py-sm font-body text-body-sm font-semibold text-text-primary">Finca Monte Bello</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">Quindío, Colombia</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">Jorge Andrés Ruiz</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">156,0 ha</td>
+          <td class="px-md py-sm font-body text-body-sm text-text-primary">5</td>
+          <td class="px-md py-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full font-label text-label-sm font-semibold bg-neutral text-primary border border-primary/20">Activa</span>
+          </td>
+          <td class="px-md py-sm font-body text-body-sm text-text-secondary">19/04/2024</td>
+          <td class="px-md py-sm">
+            <div class="flex items-center justify-end gap-xs">
+              <button type="button" aria-label="Ver detalle de Finca Monte Bello" title="Ver detalle" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+              <button type="button" aria-label="Editar Finca Monte Bello" title="Editar" class="p-xs rounded-lg border border-border bg-surface text-text-primary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" aria-label="Desactivar Finca Monte Bello" title="Desactivar" class="inline-flex items-center gap-xs px-sm py-xs rounded-lg border border-border bg-surface text-text-primary font-label text-label-sm font-semibold hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">toggle_off</span>
+                <span>Desactivar</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="px-md py-sm border-t border-border flex items-center justify-between bg-surface">
+      <span class="font-label text-label-sm text-text-secondary">Mostrando 8 de 8 fincas registradas</span>
+      <div class="flex items-center gap-xs">
+        <button type="button" class="px-sm py-xs rounded-lg border border-border text-text-secondary font-label text-label-sm">Anterior</button>
+        <button type="button" class="px-sm py-xs rounded-lg bg-primary text-on-primary font-label text-label-sm font-semibold">1</button>
+        <button type="button" class="px-sm py-xs rounded-lg border border-border text-text-secondary font-label text-label-sm">Siguiente</button>
+      </div>
+    </div>
+    </section>
+  
+      </main>
+    </div>
+  </div>
+  
+
+</body></html>
